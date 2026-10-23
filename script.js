@@ -8,8 +8,13 @@ const quizBox = document.querySelector('.quiz-box');
 const resultBox = document.querySelector('.result-box');
 const restartBtn = document.querySelector('.restart-btn');
 const quitBtn = document.querySelector('.quit-btn');
+const questionType = document.querySelector('#questionType');
+let questions = [];
 
 
+Object.keys(quizQuestions).forEach((e)=>{
+    questionType.innerHTML += `<option value="${e}">${e}</option>`
+})
 
 startBtn.onclick = () => {
     popupInfo.classList.add('active');
@@ -26,7 +31,11 @@ continueBtn.onclick = () => {
     quizBox.classList.add('active');
     popupInfo.classList.remove('active');
     main.classList.remove('active');
+    questions = quizQuestions[questionType.value].sort((a, b)=>{
+                        return Math.random() - 0.5;
+                });
 
+    document.querySelector(".quiz-section-title").textContent = questionType.value + " Quiz";
     showQuestions(0);
     questionCounter(1); 
     headerScore();
@@ -80,14 +89,11 @@ const optionList = document.querySelector('.option-list');
 //getting questions and options from array
 function showQuestions(index){
     const questionText = document.querySelector('.question-text');
-    questionText.textContent = `${questions[index].num}. ${questions[index].question}`;
-
-     let optionTag = `<div class="option"><span>${questions[index].options[0]}</span></div>
-     <div class="option"><span>${questions[index].options[1]}</span></div>
-     <div class="option"><span>${questions[index].options[2]}</span></div>
-     <div class="option"><span>${questions[index].options[3]}</span></div>`;
-
-     optionList.innerHTML = optionTag;
+    questionText.textContent = `${index+1}. ${questions[index].question}`;
+    optionList.innerHTML = ""
+    questions[index].options.sort((a, b)=> Math.random() - 0.5).forEach((e,i)=>{
+        optionList.innerHTML+=`<div class="option"><span>${e}</span></div>`
+     })
 
      const option = document.querySelectorAll('.option');
      for(let i=0; i< option.length; i++){
@@ -96,7 +102,7 @@ function showQuestions(index){
 }
 
 function optionSelected(answer){
-    let userAnswer = answer.textContent;
+    let userAnswer = answer.querySelector("span").innerHTML;
     let correctAnswer = questions[questionCount].answer;
     let allOptions = optionList.children.length;
     
