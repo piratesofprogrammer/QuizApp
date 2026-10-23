@@ -147,6 +147,14 @@ body{
 .popup-info h2{
     font-size: 50px;
     color: #f0079e;
+    text-align: center;
+}
+
+#questionType{
+    padding: 8px;
+    display: block;
+    margin: 20px auto;
+    BORDER: 2px solid pink;
 }
 
 .popup-info .info{
